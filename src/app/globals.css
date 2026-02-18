@@ -3,25 +3,118 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Default theme variables (Clean Minimal) - overridden by ThemeProvider at runtime */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #3b82f6;
+    --color-primary-600: #2563eb;
+    --color-primary-700: #1d4ed8;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+    --color-accent-500: #3b82f6;
+    --color-accent-600: #2563eb;
+    --color-surface: #ffffff;
+    --color-background: #ffffff;
+    --color-sidebar-bg: #fafafa;
+    --color-sidebar-text: #374151;
+    --color-sidebar-active: #eff6ff;
+    --color-sidebar-active-text: #2563eb;
+    --color-sidebar-hover: #f3f4f6;
+    --color-sidebar-border: #e5e7eb;
+    --color-border: #e5e7eb;
+    --color-muted: #6b7280;
+    --color-heading: #111827;
+    --color-text: #374151;
+    --color-card-shadow: none;
+    --color-card-hover-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    --radius-card: 12px;
+    --radius-button: 8px;
+    --radius-badge: 9999px;
+    --font-size-base: 0.9375rem;
+    --line-height-base: 1.5rem;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --sidebar-width: 240px;
+    --topbar-height: 56px;
+  }
+
   body {
-    @apply bg-gray-50 text-gray-900;
+    font-family: var(--font-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth transitions when switching themes */
+  * {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium disabled:opacity-50;
+    @apply text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50 shadow-sm;
+    @apply transition-all hover:shadow-md hover:-translate-y-px active:translate-y-0;
+    background-color: var(--color-primary-600);
+    border-radius: var(--radius-button);
   }
   .btn-secondary {
-    @apply bg-white text-gray-700 px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors text-sm font-medium;
+    @apply bg-white px-4 py-2 rounded-lg border hover:bg-gray-50 transition-colors text-sm font-medium;
+    color: var(--color-text);
+    border-color: var(--color-border);
+    border-radius: var(--radius-button);
   }
   .card {
-    @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+    @apply transition-shadow;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--color-card-shadow);
+  }
+  .card:hover {
+    box-shadow: var(--color-card-hover-shadow);
   }
   .input {
-    @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    @apply w-full px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background-color: var(--color-surface);
+    --tw-ring-color: var(--color-primary-500);
   }
   .label {
-    @apply block text-xs font-medium text-gray-600 mb-1;
+    @apply block text-xs font-medium mb-1;
+    color: var(--color-muted);
   }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0,0,0,0.25);
+}
+
+/* Bold Modern glow effects */
+[data-theme="bold-modern"] .glow {
+  box-shadow: 0 0 20px rgba(168,85,247,0.15);
+}
+[data-theme="bold-modern"] .glow-hover:hover {
+  box-shadow: 0 0 30px rgba(168,85,247,0.25);
 }

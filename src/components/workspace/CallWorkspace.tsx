@@ -20,14 +20,14 @@ interface CallWorkspaceProps {
   leadId?: string | null;
 }
 
-const STATUS_COLORS: Record<LeadStatus, string> = {
+const STATUS_COLORS = {
   New: 'bg-blue-100 text-blue-700',
   Contacted: 'bg-yellow-100 text-yellow-700',
   FollowUp: 'bg-purple-100 text-purple-700',
   OfferMade: 'bg-orange-100 text-orange-700',
   UnderContract: 'bg-green-100 text-green-700',
   Dead: 'bg-gray-100 text-gray-500',
-};
+} as Record<LeadStatus, string>;
 
 const MOTIVATION_COLORS: Record<string, string> = {
   Low: 'bg-gray-100 text-gray-600',
@@ -222,7 +222,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
         <div className="flex-1 flex flex-col items-center justify-start pt-12 px-6">
           <div className="w-full max-w-md">
             <div className="text-center mb-6">
-              <Phone className="w-12 h-12 text-blue-400 mx-auto mb-3" />
+              <Phone className="w-12 h-12 text-indigo-400 mx-auto mb-3" />
               <h2 className="text-2xl font-bold text-gray-800">Select a Lead</h2>
               <p className="text-gray-500 mt-1">Choose a lead to open the call workspace</p>
             </div>
@@ -231,7 +231,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
               placeholder="Search leads by name, phone, or address..."
               value={leadSearch}
               onChange={(e) => setLeadSearch(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <div className="border border-gray-200 rounded-lg overflow-hidden max-h-[60vh] overflow-y-auto bg-white">
               {filteredLeads.length === 0 ? (
@@ -241,7 +241,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
                   <button
                     key={lead.id}
                     onClick={() => handleSelectLead(lead)}
-                    className="w-full text-left px-4 py-3 border-b border-gray-100 hover:bg-blue-50 transition-colors last:border-b-0"
+                    className="w-full text-left px-4 py-3 border-b border-gray-100 hover:bg-indigo-50 transition-colors last:border-b-0"
                   >
                     <div className="flex items-center justify-between">
                       <div>
@@ -273,7 +273,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
       <div className="w-80 min-w-[320px] bg-gray-50 border-r border-gray-200 flex flex-col p-4 overflow-y-auto">
         {/* Header */}
         <div className="flex items-center gap-2 mb-4">
-          <Phone className="w-5 h-5 text-blue-600" />
+          <Phone className="w-5 h-5 text-indigo-600" />
           <h2 className="font-bold text-gray-800 text-lg">Call Workspace</h2>
           <button
             onClick={() => {
@@ -340,7 +340,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             <select
               value={logType}
               onChange={(e) => setLogType(e.target.value as ActivityType)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
             >
               <option value="call">Call</option>
               <option value="sms">SMS</option>
@@ -354,7 +354,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             <select
               value={template}
               onChange={(e) => handleTemplateChange(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
             >
               <option value="">-- Select template --</option>
               <option value="voicemail">Left voicemail</option>
@@ -373,7 +373,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
               value={logSummary}
               onChange={(e) => setLogSummary(e.target.value)}
               placeholder="Brief outcome summary..."
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -383,7 +383,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             <select
               value={nextStep}
               onChange={(e) => setNextStep(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
             >
               <option value="">-- None --</option>
               <option value="Call back in 1 day">Call back in 1 day</option>
@@ -402,7 +402,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
               onChange={(e) => setLogDetails(e.target.value)}
               placeholder="Additional details..."
               rows={3}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
             />
           </div>
 
@@ -412,7 +412,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             <select
               value={logStatus}
               onChange={(e) => setLogStatus(e.target.value as LeadStatus | '')}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
             >
               <option value="">-- No change --</option>
               <option value="New">New</option>
@@ -428,7 +428,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
           <button
             onClick={handleLogAndUpdate}
             disabled={!logSummary.trim()}
-            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium py-2 px-4 rounded-lg text-sm transition-colors"
+            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium py-2 px-4 rounded-lg text-sm transition-colors"
           >
             Log &amp; Update
           </button>
@@ -449,7 +449,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             href="https://app.propstream.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800"
+            className="flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-800"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             PropStream
@@ -458,7 +458,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             href={`https://maps.google.com/?q=${encodeURIComponent(activeLead.property_address)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800"
+            className="flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-800"
           >
             <MapPin className="w-3.5 h-3.5" />
             Google Maps
@@ -487,7 +487,7 @@ export default function CallWorkspace({ leadId }: CallWorkspaceProps) {
             <select
               value={selectedScriptId ?? ''}
               onChange={(e) => setSelectedScriptId(e.target.value || null)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white appearance-none pr-8"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white appearance-none pr-8"
             >
               <option value="">-- Choose a script --</option>
               {scriptsByContext.cold.length > 0 && (

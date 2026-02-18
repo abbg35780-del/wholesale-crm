@@ -194,7 +194,7 @@ export default function FeedbackDashboard() {
               <div className="flex-1 bg-gray-200 rounded-full h-4 relative overflow-hidden">
                 {count > 0 ? (
                   <div
-                    className="bg-blue-500 h-4 rounded-full transition-all duration-500"
+                    className="bg-indigo-500 h-4 rounded-full transition-all duration-500"
                     style={{ width: `${(avg / 5) * 100}%` }}
                   />
                 ) : (
@@ -219,7 +219,7 @@ export default function FeedbackDashboard() {
         <select
           value={areaFilter}
           onChange={(e) => setAreaFilter(e.target.value as FeedbackArea | 'all')}
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
         >
           <option value="all">All Areas</option>
           {ALL_AREAS.map((a) => (
@@ -231,7 +231,7 @@ export default function FeedbackDashboard() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as FeedbackStatus | 'all')}
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
         >
           <option value="all">All Statuses</option>
           {ALL_STATUSES.map((s) => (
@@ -243,7 +243,7 @@ export default function FeedbackDashboard() {
         <select
           value={dateFilter}
           onChange={(e) => setDateFilter(e.target.value as 'week' | 'month' | 'all')}
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
         >
           <option value="all">All Time</option>
           <option value="week">This Week</option>
@@ -304,7 +304,7 @@ export default function FeedbackDashboard() {
                       <tr
                         key={item.id}
                         className={`border-b border-gray-100 hover:bg-gray-50 transition-colors ${
-                          isExpanded ? 'bg-blue-50' : ''
+                          isExpanded ? 'bg-indigo-50' : ''
                         }`}
                       >
                         {/* Date */}
@@ -353,7 +353,7 @@ export default function FeedbackDashboard() {
                                   status: e.target.value as FeedbackStatus,
                                 })
                               }
-                              className="border border-gray-300 rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                              className="border border-gray-300 rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
                             >
                               {ALL_STATUSES.map((s) => (
                                 <option key={s} value={s}>
@@ -376,7 +376,7 @@ export default function FeedbackDashboard() {
                         </td>
                       </tr>
                       {isExpanded && (
-                        <tr key={`${item.id}-expanded`} className="bg-blue-50 border-b border-gray-200">
+                        <tr key={`${item.id}-expanded`} className="bg-indigo-50 border-b border-gray-200">
                           <td colSpan={7} className="px-4 py-4">
                             <div className="max-w-2xl space-y-3">
                               {/* Full Comment */}
@@ -400,12 +400,12 @@ export default function FeedbackDashboard() {
                                       onChange={(e) => setNoteText(e.target.value)}
                                       placeholder="Add an internal note visible only to managers..."
                                       rows={3}
-                                      className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                                      className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                                     />
                                     <div className="flex items-center gap-2">
                                       <button
                                         onClick={() => handleSaveNote(item.id)}
-                                        className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-1.5 rounded-lg transition-colors"
+                                        className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-1.5 rounded-lg transition-colors"
                                       >
                                         Save Note
                                       </button>
@@ -426,7 +426,7 @@ export default function FeedbackDashboard() {
                                       setEditingNoteId(item.id);
                                       setNoteText(item.internal_note ?? '');
                                     }}
-                                    className="text-sm text-gray-600 bg-white border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-blue-400 transition-colors min-h-[2.5rem]"
+                                    className="text-sm text-gray-600 bg-white border border-gray-200 rounded-lg p-3 cursor-pointer hover:border-indigo-400 transition-colors min-h-[2.5rem]"
                                   >
                                     {item.internal_note ? (
                                       item.internal_note

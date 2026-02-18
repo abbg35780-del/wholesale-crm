@@ -28,23 +28,23 @@ const STATUSES: LeadStatus[] = [
   'Dead',
 ]
 
-const STATUS_DISPLAY_NAMES: Record<LeadStatus, string> = {
+const STATUS_DISPLAY_NAMES = {
   New: 'New',
   Contacted: 'Contacted',
   FollowUp: 'Follow Up',
   OfferMade: 'Offer Made',
   UnderContract: 'Under Contract',
   Dead: 'Dead',
-}
+} as Record<LeadStatus, string>
 
-const STATUS_COLORS: Record<LeadStatus, string> = {
+const STATUS_COLORS = {
   New: 'bg-blue-100 text-blue-700',
   Contacted: 'bg-yellow-100 text-yellow-700',
   FollowUp: 'bg-purple-100 text-purple-700',
   OfferMade: 'bg-orange-100 text-orange-700',
   UnderContract: 'bg-green-100 text-green-700',
   Dead: 'bg-gray-100 text-gray-500',
-}
+} as Record<LeadStatus, string>
 
 const MOTIVATION_COLORS: Record<MotivationLevel, string> = {
   High: 'bg-red-100 text-red-700',
@@ -60,19 +60,19 @@ const ACTIVITY_TEMPLATES = [
   'Sent text',
 ]
 
-const ACTIVITY_BORDER_COLORS: Record<ActivityType, string> = {
+const ACTIVITY_BORDER_COLORS = {
   call: 'border-l-blue-400',
   sms: 'border-l-green-400',
   note: 'border-l-yellow-400',
   task: 'border-l-purple-400',
-}
+} as Record<ActivityType, string>
 
-const ACTIVITY_ICON_COLORS: Record<ActivityType, string> = {
+const ACTIVITY_ICON_COLORS = {
   call: 'text-blue-500',
   sms: 'text-green-500',
   note: 'text-yellow-500',
   task: 'text-purple-500',
-}
+} as Record<ActivityType, string>
 
 function ActivityIcon({ type }: { type: ActivityType }) {
   const color = ACTIVITY_ICON_COLORS[type]
@@ -301,28 +301,28 @@ export default function LeadDetail() {
           </div>
 
           {/* Tab Bar */}
-          <div className="flex gap-1 mt-4">
+          <div className="flex mt-4 border-b border-gray-200">
             {(['Details', 'Activity', 'Notes'] as TabType[]).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
+                className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
                   activeTab === tab
-                    ? 'bg-blue-600 text-white'
-                    : 'text-gray-600 hover:bg-gray-100'
+                    ? 'border-indigo-600 text-indigo-700'
+                    : 'border-transparent text-gray-500 hover:text-gray-700'
                 }`}
               >
                 {tab}
                 {tab === 'Activity' && activities.length > 0 && (
                   <span className={`ml-1.5 text-xs px-1.5 py-0.5 rounded-full ${
-                    activeTab === tab ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-500'
+                    activeTab === tab ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500'
                   }`}>
                     {activities.length}
                   </span>
                 )}
                 {tab === 'Notes' && notes.length > 0 && (
                   <span className={`ml-1.5 text-xs px-1.5 py-0.5 rounded-full ${
-                    activeTab === tab ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-500'
+                    activeTab === tab ? 'bg-indigo-100 text-indigo-700' : 'bg-gray-100 text-gray-500'
                   }`}>
                     {notes.length}
                   </span>
@@ -351,7 +351,7 @@ export default function LeadDetail() {
                     <Phone size={15} className="text-gray-400 flex-shrink-0" />
                     <a
                       href={`tel:${selectedLead.phone}`}
-                      className="text-base font-semibold text-blue-600 hover:text-blue-800"
+                      className="text-base font-semibold text-indigo-600 hover:text-indigo-800"
                     >
                       {selectedLead.phone}
                     </a>
@@ -361,7 +361,7 @@ export default function LeadDetail() {
                       <MessageSquare size={15} className="text-gray-400 flex-shrink-0" />
                       <a
                         href={`mailto:${selectedLead.email}`}
-                        className="text-sm text-blue-600 hover:text-blue-800"
+                        className="text-sm text-indigo-600 hover:text-indigo-800"
                       >
                         {selectedLead.email}
                       </a>
@@ -419,7 +419,7 @@ export default function LeadDetail() {
                     href="https://app.propstream.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors"
                   >
                     <ExternalLink size={14} />
                     PropStream
@@ -447,7 +447,7 @@ export default function LeadDetail() {
                   onBlur={handleNotesBlur}
                   placeholder="Add notes about this lead..."
                   rows={5}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                 />
                 <p className="text-xs text-gray-400 mt-1">Changes save automatically when you click away.</p>
               </div>
@@ -510,7 +510,7 @@ export default function LeadDetail() {
                     <select
                       value={activityType}
                       onChange={(e) => setActivityType(e.target.value as ActivityType)}
-                      className="flex-shrink-0 text-sm border border-gray-200 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                      className="flex-shrink-0 text-sm border border-gray-200 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
                     >
                       <option value="call">Call</option>
                       <option value="sms">SMS</option>
@@ -522,7 +522,7 @@ export default function LeadDetail() {
                     <select
                       value={activityTemplate}
                       onChange={handleTemplateSelect}
-                      className="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-gray-500"
+                      className="flex-1 text-sm border border-gray-200 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-gray-500"
                     >
                       <option value="">Quick template...</option>
                       {ACTIVITY_TEMPLATES.map((t) => (
@@ -539,7 +539,7 @@ export default function LeadDetail() {
                     onChange={(e) => setActivitySummary(e.target.value)}
                     placeholder="Summary *"
                     required
-                    className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
 
                   <textarea
@@ -547,12 +547,12 @@ export default function LeadDetail() {
                     onChange={(e) => setActivityDetails(e.target.value)}
                     placeholder="Additional details (optional)"
                     rows={2}
-                    className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                    className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                   />
 
                   <button
                     type="submit"
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors"
                   >
                     <Send size={14} />
                     Log Activity
@@ -566,8 +566,8 @@ export default function LeadDetail() {
           {activeTab === 'Notes' && (
             <div className="flex flex-col h-full">
               {/* Team note banner */}
-              <div className="flex-shrink-0 mx-6 mt-4 mb-2 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2">
-                <p className="text-xs text-blue-600 font-medium">
+              <div className="flex-shrink-0 mx-6 mt-4 mb-2 bg-indigo-50 border border-indigo-100 rounded-lg px-3 py-2">
+                <p className="text-xs text-indigo-600 font-medium">
                   Internal notes visible to all team members
                 </p>
               </div>
@@ -634,14 +634,14 @@ export default function LeadDetail() {
                           }
                         }
                       }}
-                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                      className="w-full text-sm border border-gray-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                     />
                     <p className="text-xs text-gray-400 mt-1">Press Enter to send, Shift+Enter for new line</p>
                   </div>
                   <button
                     type="submit"
                     disabled={!newNoteText.trim()}
-                    className="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-200 text-white rounded-xl transition-colors mb-5"
+                    className="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-200 text-white rounded-xl transition-colors mb-5"
                   >
                     <Send size={16} />
                   </button>
@@ -655,7 +655,7 @@ export default function LeadDetail() {
         <div className="flex-shrink-0 border-t border-gray-200 px-6 py-4 bg-white">
           <Link
             href={`/workspace?leadId=${selectedLead.id}`}
-            className="flex items-center justify-center gap-2 w-full py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors"
           >
             <Phone size={16} />
             Open Call Workspace

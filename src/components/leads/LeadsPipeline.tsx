@@ -27,47 +27,41 @@ const LEAD_SOURCES: LeadSource[] = [
 
 const MOTIVATION_LEVELS: MotivationLevel[] = ['Low', 'Medium', 'High']
 
-const STATUS_COLUMN_STYLES: Record<LeadStatus, { header: string; bg: string; badge: string }> = {
+const STATUS_COLUMN_STYLES = {
   New: {
-    header: 'text-blue-700',
-    bg: 'bg-blue-50',
+    headerBorder: 'border-blue-400',
     badge: 'bg-blue-100 text-blue-700',
   },
   Contacted: {
-    header: 'text-yellow-700',
-    bg: 'bg-yellow-50',
+    headerBorder: 'border-yellow-400',
     badge: 'bg-yellow-100 text-yellow-700',
   },
   FollowUp: {
-    header: 'text-purple-700',
-    bg: 'bg-purple-50',
+    headerBorder: 'border-purple-400',
     badge: 'bg-purple-100 text-purple-700',
   },
   OfferMade: {
-    header: 'text-orange-700',
-    bg: 'bg-orange-50',
+    headerBorder: 'border-orange-400',
     badge: 'bg-orange-100 text-orange-700',
   },
   UnderContract: {
-    header: 'text-green-700',
-    bg: 'bg-green-50',
+    headerBorder: 'border-green-400',
     badge: 'bg-green-100 text-green-700',
   },
   Dead: {
-    header: 'text-gray-500',
-    bg: 'bg-gray-50',
+    headerBorder: 'border-gray-300',
     badge: 'bg-gray-100 text-gray-500',
   },
-}
+} as Record<LeadStatus, { headerBorder: string; badge: string }>
 
-const STATUS_DISPLAY_NAMES: Record<LeadStatus, string> = {
+const STATUS_DISPLAY_NAMES = {
   New: 'New',
   Contacted: 'Contacted',
   FollowUp: 'Follow Up',
   OfferMade: 'Offer Made',
   UnderContract: 'Under Contract',
   Dead: 'Dead',
-}
+} as Record<LeadStatus, string>
 
 interface AddLeadForm {
   name: string
@@ -135,7 +129,6 @@ export default function LeadsPipeline() {
     addLead({
       source: addForm.source,
       owner_id: currentUser.id,
-      owner_name: currentUser.name,
       name: addForm.name,
       phone: addForm.phone,
       email: addForm.email,
@@ -161,7 +154,7 @@ export default function LeadsPipeline() {
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shadow-sm"
           >
             <Plus size={16} />
             Add Lead
@@ -178,7 +171,7 @@ export default function LeadsPipeline() {
               placeholder="Search leads..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"
+              className="pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 w-56"
             />
           </div>
 
@@ -186,7 +179,7 @@ export default function LeadsPipeline() {
           <select
             value={sourceFilter}
             onChange={(e) => setSourceFilter(e.target.value as LeadSource | 'all')}
-            className="text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-gray-700"
+            className="text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-gray-700"
           >
             <option value="all">All Sources</option>
             {LEAD_SOURCES.map((src) => (
@@ -200,7 +193,7 @@ export default function LeadsPipeline() {
           <select
             value={motivationFilter}
             onChange={(e) => setMotivationFilter(e.target.value as MotivationLevel | 'all')}
-            className="text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-gray-700"
+            className="text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-gray-700"
           >
             <option value="all">All Motivation</option>
             {MOTIVATION_LEVELS.map((lvl) => (
@@ -233,12 +226,12 @@ export default function LeadsPipeline() {
             return (
               <div
                 key={status}
-                className={`flex flex-col rounded-xl border border-gray-200 ${styles.bg} flex-shrink-0`}
+                className="flex flex-col rounded-xl border border-gray-100 bg-gray-50/80 flex-shrink-0"
                 style={{ minWidth: '260px', width: '260px' }}
               >
                 {/* Column Header */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 flex-shrink-0">
-                  <span className={`text-sm font-semibold ${styles.header}`}>
+                <div className={`flex items-center justify-between px-4 py-3 border-b-2 ${styles.headerBorder} bg-white rounded-t-xl flex-shrink-0`}>
+                  <span className="text-sm font-semibold text-gray-800">
                     {STATUS_DISPLAY_NAMES[status]}
                   </span>
                   <span
@@ -303,7 +296,7 @@ export default function LeadsPipeline() {
                     onChange={handleAddFormChange}
                     required
                     placeholder="John Smith"
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
@@ -315,7 +308,7 @@ export default function LeadsPipeline() {
                     value={addForm.phone}
                     onChange={handleAddFormChange}
                     placeholder="(555) 555-5555"
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
@@ -327,7 +320,7 @@ export default function LeadsPipeline() {
                     value={addForm.email}
                     onChange={handleAddFormChange}
                     placeholder="john@example.com"
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
@@ -342,7 +335,7 @@ export default function LeadsPipeline() {
                     onChange={handleAddFormChange}
                     required
                     placeholder="123 Main St, City, State 00000"
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
 
@@ -352,7 +345,7 @@ export default function LeadsPipeline() {
                     name="source"
                     value={addForm.source}
                     onChange={handleAddFormChange}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
                   >
                     {LEAD_SOURCES.map((src) => (
                       <option key={src} value={src}>
@@ -370,7 +363,7 @@ export default function LeadsPipeline() {
                     name="motivation_level"
                     value={addForm.motivation_level}
                     onChange={handleAddFormChange}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
                   >
                     {MOTIVATION_LEVELS.map((lvl) => (
                       <option key={lvl} value={lvl}>
@@ -394,7 +387,7 @@ export default function LeadsPipeline() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors"
                 >
                   Add Lead
                 </button>

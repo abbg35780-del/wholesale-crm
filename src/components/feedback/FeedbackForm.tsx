@@ -178,13 +178,13 @@ export default function FeedbackForm() {
                 onClick={() => setArea(option.value)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl border-2 text-left transition-all ${
                   area === option.value
-                    ? 'border-blue-500 bg-blue-50 text-blue-700'
+                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
                     : 'border-gray-200 hover:border-gray-300 text-gray-700 hover:bg-gray-50'
                 }`}
               >
                 <span
                   className={
-                    area === option.value ? 'text-blue-600' : 'text-gray-400'
+                    area === option.value ? 'text-indigo-600' : 'text-gray-400'
                   }
                 >
                   {option.icon}
@@ -213,7 +213,7 @@ export default function FeedbackForm() {
             onChange={(e) => setComment(e.target.value)}
             placeholder={placeholder}
             rows={4}
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
           />
           <p className="text-xs text-gray-400 mt-1">{comment.length} characters</p>
         </div>
@@ -222,7 +222,7 @@ export default function FeedbackForm() {
         <button
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-xl transition-colors"
+          className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-xl transition-colors"
         >
           Submit Feedback
         </button>

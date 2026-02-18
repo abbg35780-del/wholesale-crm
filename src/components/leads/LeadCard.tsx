@@ -19,22 +19,36 @@ const STATUSES: LeadStatus[] = [
   'Dead',
 ]
 
-const STATUS_DISPLAY_NAMES: Record<LeadStatus, string> = {
+const STATUS_DISPLAY_NAMES = {
   New: 'New',
   Contacted: 'Contacted',
   FollowUp: 'Follow Up',
   OfferMade: 'Offer Made',
   UnderContract: 'Under Contract',
   Dead: 'Dead',
-}
+} as Record<LeadStatus, string>
 
-const STATUS_COLORS: Record<LeadStatus, string> = {
+const STATUS_COLORS = {
   New: 'bg-blue-100 text-blue-700',
   Contacted: 'bg-yellow-100 text-yellow-700',
   FollowUp: 'bg-purple-100 text-purple-700',
   OfferMade: 'bg-orange-100 text-orange-700',
   UnderContract: 'bg-green-100 text-green-700',
   Dead: 'bg-gray-100 text-gray-500',
+} as Record<LeadStatus, string>
+
+const STATUS_BORDER_COLORS: Record<LeadStatus, string> = {
+  New: 'border-l-blue-400',
+  Contacted: 'border-l-yellow-400',
+  FollowUp: 'border-l-purple-400',
+  Qualified: 'border-l-indigo-400',
+  OfferMade: 'border-l-orange-400',
+  UnderContract: 'border-l-green-400',
+  InDisposition: 'border-l-teal-400',
+  BuyerFound: 'border-l-emerald-400',
+  ClosingScheduled: 'border-l-cyan-400',
+  Closed: 'border-l-green-600',
+  Dead: 'border-l-gray-300',
 }
 
 const MOTIVATION_COLORS: Record<MotivationLevel, string> = {
@@ -92,7 +106,7 @@ export default function LeadCard({ lead, onClick }: LeadCardProps) {
   return (
     <div
       onClick={onClick}
-      className="bg-white border border-gray-200 rounded-xl p-4 cursor-pointer hover:shadow-md transition-shadow"
+      className={`bg-white border border-gray-100 border-l-4 ${STATUS_BORDER_COLORS[lead.lead_status]} rounded-xl p-4 cursor-pointer shadow-sm hover:shadow-md transition-shadow`}
     >
       {/* Lead Name */}
       <p className="font-semibold text-gray-900 text-sm mb-1 truncate">{lead.name}</p>
@@ -101,7 +115,7 @@ export default function LeadCard({ lead, onClick }: LeadCardProps) {
       <a
         href={`tel:${lead.phone}`}
         onClick={handlePhoneClick}
-        className="text-sm text-blue-600 hover:text-blue-800 block mb-1"
+        className="text-sm text-indigo-600 hover:text-indigo-800 block mb-1"
       >
         {lead.phone}
       </a>
@@ -132,7 +146,7 @@ export default function LeadCard({ lead, onClick }: LeadCardProps) {
         <div className="flex items-center gap-1.5">
           <button
             onClick={handleCallClick}
-            className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors font-medium"
+            className="flex items-center gap-1 text-xs px-2 py-1 rounded-md bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors font-medium"
           >
             <Phone size={12} />
             Call

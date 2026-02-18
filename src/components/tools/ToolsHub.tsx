@@ -138,16 +138,16 @@ export default function ToolsHub() {
 
       {/* Active Lead Banner */}
       {selectedLead && (
-        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 mb-4">
+        <div className="flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-3 mb-4">
           <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0" />
-            <span className="text-sm font-medium text-blue-800">
+            <MapPin className="w-4 h-4 text-indigo-500 flex-shrink-0" />
+            <span className="text-sm font-medium text-indigo-800">
               Active Lead: {selectedLead.name} &mdash; {selectedLead.property_address}
             </span>
           </div>
           <button
             onClick={() => setSelectedLead(null)}
-            className="text-xs text-blue-500 hover:text-blue-700 font-medium flex items-center gap-1"
+            className="text-xs text-indigo-500 hover:text-indigo-700 font-medium flex items-center gap-1"
           >
             <X className="w-3.5 h-3.5" />
             Clear
@@ -174,7 +174,7 @@ export default function ToolsHub() {
             placeholder="Search leads by name, address, or phone..."
             value={leadSearch}
             onChange={(e) => setLeadSearch(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2"
           />
           {leadSearch && (
             <div className="border border-gray-200 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
@@ -189,7 +189,7 @@ export default function ToolsHub() {
                       setLeadSearch('');
                       setShowLeadSearch(false);
                     }}
-                    className="w-full text-left px-3 py-2.5 hover:bg-blue-50 border-b border-gray-100 last:border-b-0 transition-colors"
+                    className="w-full text-left px-3 py-2.5 hover:bg-indigo-50 border-b border-gray-100 last:border-b-0 transition-colors"
                   >
                     <div className="font-medium text-sm text-gray-800">{lead.name}</div>
                     <div className="text-xs text-gray-500">{lead.property_address}</div>
@@ -204,7 +204,7 @@ export default function ToolsHub() {
       {selectedLead && !showLeadSearch && (
         <button
           onClick={() => setShowLeadSearch(true)}
-          className="text-sm text-blue-600 hover:text-blue-800 mb-4 flex items-center gap-1"
+          className="text-sm text-indigo-600 hover:text-indigo-800 mb-4 flex items-center gap-1"
         >
           <Search className="w-3.5 h-3.5" />
           Change active lead
